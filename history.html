@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+   
+
+  <title>Order History</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <section class="section">
+    <h2>Order History</h2>
+    <!-- Container for order cards -->
+    <div class="order-cards"></div>
+  </section>
+
+  <script>
+    // Function to display orders from localStorage
+    function displayOrderHistory() {
+      const container = document.querySelector(".order-cards");
+      container.innerHTML = ""; // clear existing
+      const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+      if (orders.length === 0) {
+        container.innerHTML = "<p>No orders yet.</p>";
+        return;
+      }
+
+      orders.forEach(order => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+        card.innerHTML = `
+          <h3>Order #${order.orderId}</h3>
+          <p>Product: ${order.product}</p>
+          <p>Quantity: ${order.quantity}</p>
+          <p>Status: <span class="${order.status === 'Delivered' ? 'delivered' : 'in-progress'}">${order.status}</span></p>
+          <p>Date: ${order.date}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Load orders on page load
+    document.addEventListener("DOMContentLoaded", displayOrderHistory);
+  </script>
+</body>
+</html>

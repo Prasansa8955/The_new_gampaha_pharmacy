@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+   
+
+  <title>The New Gampaha Pharmacy - Cart</title>
+  <link rel="stylesheet" href="cart.css" />
+  <link rel="stylesheet" href="footer.css" />
+   <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Header and Navigation -->
+<header>
+     <img src="images/download.jpeg" alt="pharmacy logo" class="logo"/>
+  <div>The New Gampaha Pharmacy</div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button onclick="searchProduct()">Search</button>
+  </div>
+    <!-- Hamburger button -->
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="About.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">🛒  (<span id="cart-count">0</span>)</a></li>
+       <li><a href="Setting.html">Setting</a></li>
+        <li><a href="notification.php">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Cart Section -->
+<section class="section" id="cart">
+ <h2>Your Cart</h2>
+ <ul id="cart-items"></ul>
+ <p><strong>Total: Rs. <span id="total">0</span> </strong></p>
+
+ <button onclick="confirmOrder()">Confirm Order</button>
+ <button onclick="clearCart()">Clear Cart</button>
+ 
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-col">
+      <h3>The New Gampaha Pharmacy</h3>
+      <p>
+        Providing trusted medicines and healthcare products since 2025.  
+        Your health is our priority.
+      </p>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for the latest offers & health tips</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 Gampaha, Sri Lanka</p>
+      <p>📞 +94 71 123 4567</p>
+      <p>✉️ support@gampahapharmacy.com</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 The New Gampaha Pharmacy. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+//  Update cart count in header
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cart-count').textContent = count;
+}
+
+//  Load cart and display items
+function loadCart() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItems = document.getElementById('cart-items');
+  let total = 0;
+  cartItems.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<li>Your cart is empty.</li>';
+  } else {
+    cart.forEach(item => {
+      cartItems.innerHTML += `<li>${item.name} x ${item.quantity} = Rs.${item.price * item.quantity}</li>`;
+      total += item.price * item.quantity;
+    });
+  }
+  document.getElementById('total').textContent = total;
+  updateCartCount();
+}
+//order confirm
+function confirmOrder() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add products first.");
+        return;
+    }
+
+    const order = {
+        id: "ORD" + Math.floor(Math.random() * 1000000),
+        cart: cart,
+        status: "Pending"
+    };
+
+    // Save order to localStorage so payment page can access it
+    localStorage.setItem('latestOrder', JSON.stringify(order));
+
+    // Only clear the cart, not latestOrder
+    localStorage.removeItem('cart');
+
+    alert("Order confirmed! Proceeding to payment...");
+    window.location.href = 'payment.html';
+}
+
+
+//orderconf//
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        e.preventDefault();
+        return;
+    }
+    document.getElementById('cartInput').value = JSON.stringify(cart);
+});
+
+
+
+//  Clear cart
+function clearCart() {
+  localStorage.removeItem('cart');
+  localStorage.removeItem('latestOrder');
+  alert("Cart cleared!");
+  loadCart();
+}
+
+//  Run on page load
+loadCart();
+updateCartCount();
+</script>
+
+<script src="cart.js"></script>
+</body>
+</html>

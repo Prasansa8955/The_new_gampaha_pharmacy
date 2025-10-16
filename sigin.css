@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url("images/medical-cross-neon-icon-glowing-260nw-2344499339.webp") no-repeat center center;
+  background-size: cover;
+}
+
+/* ========== WRAPPER CARD ========== */
+.wrapper {
+  width: 420px;
+  padding: 50px 40px;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.wrapper h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #aef5c2;
+}
+
+.wrapper p.subtitle {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  color: #d9f9e2;
+}
+
+/* ========== INPUTS ========== */
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+  width: 100%;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 45px 14px 45px; /* room for icons */
+  border-radius: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #7ed7a5;
+}
+
+.form-group input:focus {
+  border-color: #3ecf8e;
+  box-shadow: 0 0 8px rgba(62, 207, 142, 0.6);
+}
+
+/* left-side icons */
+.form-group .left-icon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #aeeccf;
+}
+
+/* right-side toggle icon */
+.password-wrapper .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #aeeccf;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.password-wrapper .toggle-password:hover {
+  color: #5bf79f;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #2b9468, #1f6a49);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #35c487, #24885d);
+}
+
+/* Secondary (Sign Up) button */
+.btn-secondary {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: 2px solid #2b9468;
+  border-radius: 30px;
+  background: transparent;
+  color: #2b9468;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #2b9468;
+  color: #fff;
+}
+
+/* ========== LINKS ========== */
+.links {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #e1ffe9;
+}
+
+.links p {
+  margin-bottom: 6px;
+}
+
+.links a {
+  text-decoration: none;
+}
+
+/* ========== FOOTER (OPTIONAL) ========== */
+.footer__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  color: white;
+  text-align: center;
+}

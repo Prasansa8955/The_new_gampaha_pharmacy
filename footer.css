@@ -1,0 +1,82 @@
+/* Footer */
+.footer {
+  background: #232a27;
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer h3, .footer h4 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Newsletter */
+.newsletter {
+  display: flex;
+  margin-top: 10px;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 20px 0 0 20px;
+  border: none;
+  outline: none;
+}
+
+.newsletter button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  background: #29a77c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.newsletter button:hover {
+  background: #218a68;
+}
+
+/* Social Icons */
+.socials {
+  margin-top: 12px;
+}
+
+.socials a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #ddd;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  color: #29a77c;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #aaa;
+}

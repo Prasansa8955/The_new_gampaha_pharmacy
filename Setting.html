@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The New Gampaha Pharmacy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <img src="images/download.jpeg" alt="pharmacy logo" class="logo"/>
+    <div>The New Gampaha Pharmacy</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button onclick="searchProduct()">Search</button>
+    </div>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="history.html">My Orders</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">🛒 (<span id="cart-count">0</span>)</a></li>
+         <li><a href="notifications.php">🔔</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Loader -->
+  <div class="loader-wrapper">
+    <div class="loader"></div>
+  </div>
+
+  <div class="header__image">
+    <a href="sigin.html"></a>
+  </div>
+
+  <div class="container">
+    <!-- Edit Profile Form -->
+    <div class="form">
+      <h2>Edit Profile</h2>
+      <form onsubmit="return false;">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <label for="fName">First Name</label>
+          <input type="text" id="fName" placeholder="First Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <label for="lName">Last Name</label>
+          <input type="text" id="lName" placeholder="Last Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+      </form>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="settings-section">
+      <h2>Account Actions</h2>
+      <button id="logout" class="action-button">Log Out</button>
+      <button id="delete" class="action-button">Delete Account</button>
+      <button id="save" class="action-button">Save Account</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>The New Gampaha Pharmacy</h3>
+        <p>Providing trusted medicines and healthcare products since 2025. Your health is our priority.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p>Subscribe for the latest offers & health tips</p>
+        <form class="newsletter">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>📍 Gampaha, Sri Lanka</p>
+        <p>📞 +94 71 123 4567</p>
+        <p>✉️ support@gampahapharmacy.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 The New Gampaha Pharmacy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  function confirmAction(title, successMessage) {
+    Swal.fire({
+      title: title,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes",
+      cancelButtonText: "No",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Show success notification
+        Swal.fire({
+          icon: "success",
+          title: successMessage,
+          showConfirmButton: false,
+          timer: 2000
+        }).then(() => {
+          window.location.href = "signin.html"; // or "second.html"
+        });
+      }
+    });
+  }
+
+  document.getElementById("logout").addEventListener("click", function(e) {
+    e.preventDefault();
+    confirmAction("Do you really want to log out?", "You have been logged out successfully!");
+  });
+
+  document.getElementById("delete").addEventListener("click", function(e) {
+    e.preventDefault();
+    confirmAction("Do you really want to delete your account?", "Your account has been deleted.");
+  });
+
+  document.getElementById("save").addEventListener("click", function(e) {
+    e.preventDefault();
+    confirmAction("Do you want to save changes?", "Your profile changes have been saved.");
+  });
+</script>

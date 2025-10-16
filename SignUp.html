@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="sigin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="wrapper">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join us and manage your system securely</p>
+
+    <form id="signupForm">
+      <!-- Username -->
+      <div class="form-group">
+        <i class="fa fa-user left-icon"></i>
+        <input type="text" name="username" placeholder="Username" required />
+      </div>
+
+      <!-- Password -->
+      <div class="form-group password-wrapper">
+        <i class="fa fa-lock left-icon"></i>
+        <input type="password" name="password" placeholder="Password" required />
+        <i class="fa fa-eye toggle-password"></i>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group password-wrapper">
+        <i class="fa fa-lock left-icon"></i>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required />
+        <i class="fa fa-eye toggle-password"></i>
+      </div>
+
+      <button type="submit" class="btn-primary">Register Now</button>
+    </form>
+
+    <div class="links">
+      <p>Already have an account?</p>
+      <a href="signin.html"><button type="button" class="btn-secondary">Sign In</button></a>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.querySelectorAll(".toggle-password").forEach(icon => {
+      icon.addEventListener("click", () => {
+        let input = icon.previousElementSibling;
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      });
+    });
+
+    // Form handling
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      fetch('signup.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.text())
+      .then(data => {
+        if(data.includes('success')){
+          Swal.fire({
+            icon: 'success',
+            title: 'Registration Successful',
+            timer: 2000,
+            showConfirmButton: false
+          }).then(() => window.location.href = 'signin.html');
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            html: data
+          });
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        Swal.fire('Error','Something went wrong','error');
+      });
+    });
+  </script>
+</body>
+</html>

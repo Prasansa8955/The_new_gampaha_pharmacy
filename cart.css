@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Global ===== */
+body {
+  min-height: 100vh;
+  background: url("images/medical-cross-neon-icon-glowing-260nw-2344499339 (1).jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #000000;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(47, 158, 97, 0.258);
+  z-index: -1;
+}
+
+/* ===== Cart Section ===== */
+#cart {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: 50px auto;
+  text-align: center;
+  background: rgba(149, 246, 164, 0.75);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgb(254, 250, 250);
+  backdrop-filter: blur(8px);
+}
+
+#cart h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #29a77c;
+  text-transform: uppercase;
+  border-bottom: 2px solid #29a77c;
+  padding-bottom: 10px;
+}
+
+#cart-items {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+#cart-items li {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.1rem;
+  color: #000;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+}
+
+#total {
+  font-size: 1.4rem;
+  color: #000;
+  font-weight: bold;
+  margin-top: 20px;
+  display: inline-block;
+}
+
+/* Buttons */
+#cart button {
+  padding: 12px 20px;
+  margin: 15px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#cart button:first-of-type {
+  background-color: #29a77c;
+  color: white;
+}
+
+#cart button:first-of-type:hover {
+  background-color: #218a68;
+}
+
+#cart button:last-of-type {
+  background-color: #f44336;
+  color: white;
+}
+
+#cart button:last-of-type:hover {
+  background-color: #d32f2f;
+}
+
+/* Order Form */
+#orderForm {
+  margin-top: 25px;
+}
+
+#orderForm button {
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#orderForm button:hover {
+  background-color: #0056b3;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+  #cart {
+    padding: 30px 15px;
+  }
+
+  #cart-items li {
+    font-size: 1rem;
+  }
+
+  #cart button,
+  #orderForm button {
+    width: 100%;
+    margin: 10px 0;
+  }
+}

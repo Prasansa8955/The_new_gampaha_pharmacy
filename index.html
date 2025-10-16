@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The New Gampaha Pharmacy</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="footer.css" />
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+  <img src="images/download.jpeg" alt="pharmacy logo" class="logo"/>
+  <div>The New Gampaha Pharmacy</div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button onclick="searchProduct()">Search</button>
+  </div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    
+  <nav>
+    <ul>
+      <li><a href="history.html">My Orders</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="About.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">🛒 (<span id="cart-count">0</span>)</a></li>
+       <li><a href="notifications.php">🔔</a></li>
+    </ul>
+  </nav>
+</header>
+
+   
+
+   
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h4>Effective Medicine. New Medicine Everyday</h4>
+      <h1>Welcome to Pharmacy</h1>
+      <a href="products.html" class="btn">Shop Now</a>
+    </div>
+  </section>
+ <div class="plans-grid">
+
+    <div class="plan-card">
+        <div class="card-header">
+          <span class="card-tag">Available</span>
+            <h3>Essential Health Package</h3>
+            <span class="price-tag">Rs 2000.00</span>
+        </div>
+        <div class="card-body">
+            <ul class="plan-features">
+                <li>
+                    <span class="feature-icon"><i class="fas fa-pills"></i></span>
+                    <div>
+                        <strong>Basic Medicine Supply</strong>
+                        <p>Essential medicines for daily health needs</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-calendar-check"></i></span>
+                    <div>
+                        <strong>Weekly Health Tips</strong>
+                        <p>Advice from our certified pharmacists</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-info-circle"></i></span>
+                    <div>
+                        <strong>50+ Health Guides</strong>
+                        <p>Information on supplements, vitamins, and wellness</p>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPlan('basic')">
+                <i class="fas fa-eye"></i> View Package Details
+            </button>
+        </div>
+    </div>
+
+    <div class="plan-card">
+        <div class="card-header">
+         <span class="card-tag">Available</span>
+            <h3>Wellness & Care Package</h3>
+            <span class="price-tag">Rs 2800</span>
+        </div>
+        <div class="card-body">
+            <ul class="plan-features">
+                <li>
+                    <span class="feature-icon"><i class="fas fa-stethoscope"></i></span>
+                    <div>
+                        <strong>Health Checkups</strong>
+                        <p>Regular screenings and consultations</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-apple-alt"></i></span>
+                    <div>
+                        <strong>Nutrition Advice</strong>
+                        <p>Customized diet plans and supplement guidance</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-box-open"></i></span>
+                    <div>
+                        <strong>Medicine Delivery</strong>
+                        <p>Fast and safe home delivery for your prescriptions</p>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPlan('advanced')">
+                <i class="fas fa-eye"></i> View Package Details
+            </button>
+        </div>
+    </div>
+
+    <div class="plan-card">
+        <div class="card-header">
+            <span class="card-tag">Available</span>
+            <h3>Comprehensive Care Package</h3>
+            <span class="price-tag">Rs 3500</span>
+        </div>
+        <div class="card-body">
+            <ul class="plan-features">
+                <li>
+                    <span class="feature-icon"><i class="fas fa-heartbeat"></i></span>
+                    <div>
+                        <strong>Full Health Assessment</strong>
+                        <p>Advanced diagnostics & personalized care plan</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-clinic-medical"></i></span>
+                    <div>
+                        <strong>Priority Consultations</strong>
+                        <p>Access to top pharmacists and health specialists</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="feature-icon"><i class="fas fa-truck"></i></span>
+                    <div>
+                        <strong>Express Home Delivery</strong>
+                        <p>Get your medicines delivered within 24 hours</p>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPlan('premium')">
+                <i class="fas fa-eye"></i> View Package Details
+            </button>
+        </div>
+    </div>
+</div>
+<div id="program-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+  <div class="modal-content" style="background:#3c8e80; margin:50px auto; padding:20px; width:90%; max-width:500px; position:relative; border-radius:10px;">
+    <button class="close-btn" onclick="closeModal()" style="position:absolute; top:10px; right:10px; font-size:20px;">✖</button>
+    
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <p id="modal-subtitle"></p>
+    </div>
+    
+    <div class="modal-body" id="modal-body"></div>
+    
+    <div class="modal-footer" style="margin-top:20px; text-align:center;">
+      <!-- Call button -->
+      <a id="modal-cta" href="#" target="_blank" style="display:inline-block; padding:10px 20px; background:#28a745; color:#fff; text-decoration:none; border-radius:5px; font-weight:bold;">
+        📞 Call / WhatsApp to Purchase
+      </a>
+    </div>
+  </div>
+</div>
+
+
+    
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>The New Gampaha Pharmacy</h3>
+      <p>Providing trusted medicines and healthcare products since 2025. Your health is our priority.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for the latest offers & health tips</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 Gampaha, Sri Lanka</p>
+      <p>📞 +94 71 123 4567</p>
+      <p>✉️ support@gampahapharmacy.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 The New Gampaha Pharmacy. All rights reserved.</p>
+  </div>
+</footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script>
+const packages = {
+  basic: {
+    title: "Essential Health Package",
+    description: "Essential medicines for daily health needs. Weekly health tips. 50+ health guides.",
+    price: "Rs 2000.00"
+  },
+  advanced: {
+    title: "Wellness & Care Package",
+    description: "Health checkups, nutrition advice, medicine delivery. Fast and safe home delivery.",
+    price: "Rs 2800"
+  },
+  premium: {
+    title: "Comprehensive Care Package",
+    description: "Full health assessment, priority consultations, express home delivery within 24 hours.",
+    price: "Rs 3500"
+  }
+};
+
+function showPlan(planKey) {
+  const modal = document.getElementById('program-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalCTA = document.getElementById('modal-cta');
+
+  const plan = packages[planKey];
+  if (!plan) return;
+
+  modalTitle.textContent = plan.title;
+  modalBody.innerHTML = `<p>${plan.description}</p><p><strong>Price:</strong> ${plan.price}</p><p>Call or WhatsApp to purchase and get more details.</p>`;
+  
+  // WhatsApp link with pre-filled message
+  modalCTA.href = `https://wa.me/94783534392?text=Hello, I want to purchase the ${encodeURIComponent(plan.title)}.`;
+  modal.style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('program-modal').style.display = 'none';
+}
+
+//close 
+window.onclick = function(event) {
+  const modal = document.getElementById('program-modal');
+  if (event.target === modal) modal.style.display = 'none';
+};
+</script>

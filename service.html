@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+   
+
+  <title>The New Gampaha Pharmacy</title>
+  <link rel="stylesheet" href="service.css" />
+   <link rel="stylesheet" href="footer.css" />
+</head>
+<body>
+ <!-- Header and Navigation -->
+  <header>
+          <img src="images/download.jpeg" alt="pharmacy logo" class="logo"/>
+    <div>The New Gampaha Pharmacy</div>
+    <div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search products...">
+  <button onclick="searchProduct()">Search</button>
+</div>
+  <!-- Hamburger button -->
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+    <nav>
+      <ul>
+       
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">🛒  (<span id="cart-count">0</span>)</a></li>
+         <li><a href="notifications.php">🔔</a></li>
+      </ul>
+    </nav>
+  </header>
+     
+ <section class="services">
+    <h2>Our Services</h2>
+
+    <div class="service-item">
+      <h3>Prescription Medicines</h3>
+      <p>We provide all types of prescription medications with proper guidance and care.</p>
+    </div>
+
+    <div class="service-item">
+      <h3>Over-the-Counter Drugs</h3>
+      <p>Visit us for non-prescription drugs including pain relievers, allergy medication, and more.</p>
+    </div>
+
+    <div class="service-item">
+      <h3>Health Consultations</h3>
+      <p>Get personalized advice from certified pharmacists for minor health issues and medication usage.</p>
+    </div>
+
+    <div class="service-item">
+      <h3>Home Delivery</h3>
+      <p>We deliver medicines to your doorstep within the Gampaha area. Call to place your order.</p>
+    </div>
+
+    <div class="service-item">
+      <h3>Medical Supplies</h3>
+      <p>We stock a variety of health equipment including thermometers, blood pressure monitors, and diabetic kits.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-col">
+      <h3>The New Gampaha Pharmacy</h3>
+      <p>
+        Providing trusted medicines and healthcare products since 2025.  
+        Your health is our priority.
+      </p>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for the latest offers & health tips</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 Gampaha, Sri Lanka</p>
+      <p>📞 +94 71 123 4567</p>
+      <p>✉️ support@gampahapharmacy.com</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 The New Gampaha Pharmacy. All rights reserved.</p>
+  </div>
+</footer>
+  <script src="script.js"></script>
+</body>
+</html>
